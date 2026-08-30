@@ -1,0 +1,20 @@
+"""Labs route — in-progress experiments landing."""
+
+from fasthtml.common import *
+from ..components.layout import shell
+
+
+def register(app):
+    @app.get("/labs")
+    def labs():
+        return shell(
+            Div(
+                Div(
+                    Span("◆", cls="text-accent text-sm"),
+                    H1("LABS", cls="font-mono text-2xl font-600"),
+                    cls="flex items-baseline gap-sm mb-xl pb-sm border-b border-color",
+                ),
+                P("In-progress experiments landing — coming soon.", cls="text-sm text-muted font-mono"),
+            ),
+            current_path="/labs",
+        )
